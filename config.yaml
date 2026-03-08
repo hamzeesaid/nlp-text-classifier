@@ -1,0 +1,30 @@
+model:
+  name: distilbert-base-uncased
+  num_labels: 3
+  max_length: 128
+
+training:
+  epochs: 3
+  batch_size: 16
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  warmup_steps: 100
+  eval_steps: 100
+  save_steps: 500
+  output_dir: ./outputs
+
+data:
+  train_file: data/train.csv
+  val_file: data/val.csv
+  text_column: text
+  label_column: label
+  test_size: 0.2
+
+labels:
+  - positive
+  - negative
+  - neutral
+
+wandb:
+  project: nlp-text-classifier
+  enabled: false
